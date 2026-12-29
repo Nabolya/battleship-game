@@ -1,2 +1,21 @@
-# battleship-game
-Browser-based Battleship game with AI opponent, 3 difficulty levels, timer, and badge system. Built with vanilla HTML, CSS &amp; JavaScript.
+# Battleship
+
+A browser Battleship game built with vanilla HTML, CSS and JavaScript.
+
+**Play:** https://nabolya.github.io/battleship-game/
+
+## Features
+- AI opponent with three difficulty levels
+- Local two-player mode
+- Ship placement with rotation
+- Turn timer, live stats and badges
+
+## Run locally
+Open `index.html` in a browser. No build step.
+
+## Files
+| File | Contents |
+|---|---|
+| `index.html` | Page structure |
+| `style.css` | Styling |
+| `script.js` | Game logic and AI |
