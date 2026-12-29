@@ -19,5 +19,4 @@ Open `index.html` in a browser. No build step.
 | `index.html` | Page structure |
 | `style.css` | Styling |
 | `script.js` | Game logic and AI |
-## Author
-Youssef Nabeel
+
