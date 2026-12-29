@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Battleship</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- WELCOME -->
+<div id="s-welcome" class="screen active">
+  <div class="logo">BATTLESHIP</div>
+  <div class="logo-sub">NAVAL COMBAT SYSTEM</div>
+  <div class="username-box">
+    <label>ENTER YOUR CALLSIGN</label>
+    <input id="username-input" type="text" placeholder="Admiral..." maxlength="16" autocomplete="off"/>
+  </div>
+  <div class="section-label">SELECT DIFFICULTY</div>
+  <div class="diff-row">
+    <div class="diff-btn active" onclick="setDiff(this,'easy')">EASY<span>8×8 · 120s</span></div>
+    <div class="diff-btn" onclick="setDiff(this,'medium')">MEDIUM<span>10×10 · 90s</span></div>
+    <div class="diff-btn" onclick="setDiff(this,'hard')">HARD<span>12×12 · 60s</span></div>
+  </div>
+  <div class="section-label">SELECT MODE</div>
+  <div class="mode-row">
+    <div class="mode-card" onclick="startMode('ai')">
+      <div class="mc-icon">🤖</div>
+      <div class="mc-title">VS AI</div>
+      <div class="mc-desc">1 PLAYER</div>
+    </div>
+    <div class="mode-card" onclick="startMode('2p')">
+      <div class="mc-icon">👥</div>
+      <div class="mc-title">2 PLAYERS</div>
+      <div class="mc-desc">SAME DEVICE</div>
+    </div>
+  </div>
+  <div class="badges-wall-wrap" id="all-badges"></div>
+</div>
+
+<!-- PLACEMENT -->
+<div id="s-place" class="screen">
+  <div class="place-header">
+    <h2 id="place-title">PLACE YOUR FLEET</h2>
+    <p id="place-sub">Select a ship then tap the grid to place it</p>
+  </div>
+  <div class="place-body">
+    <div class="ship-list">
+      <h3>YOUR SHIPS</h3>
+      <div id="ship-list-items"></div>
+      <button class="ctrl-btn" onclick="toggleRotate()">↻ <span id="rot-label">HORIZONTAL</span></button>
+      <button class="ctrl-btn auto-btn" onclick="autoPlace()">⚡ AUTO PLACE</button>
+    </div>
+    <div class="place-grid-wrap">
+      <div id="place-grid" class="grid"></div>
+      <button class="ready-btn" id="ready-btn" onclick="finishPlacement()">READY →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="s-game" class="screen">
+  <div class="game-top">
+    <div class="game-title" id="g-title">BATTLE</div>
+    <div class="timer-box" id="timer-box">--</div>
+  </div>
+  <div id="g-status">Loading...</div>
+  <div class="boards-wrap" id="boards-wrap"></div>
+  <div class="stats-row" id="stats-row"></div>
+</div>
+
+<!-- END -->
+<div id="s-end" class="screen">
+  <div class="end-title" id="end-title">VICTORY</div>
+  <div class="end-sub" id="end-sub"></div>
+  <div class="badges-earned" id="badges-earned"></div>
+  <div class="end-stats" id="end-stats"></div>
+  <div class="end-btns">
+    <button class="end-btn primary" onclick="goHome()">MAIN MENU</button>
+    <button class="end-btn" onclick="playAgain()">PLAY AGAIN</button>
+  </div>
+</div>
+
+<!-- TURN SPLASH -->
+<div id="turn-splash">
+  <h2 id="splash-title">PLAYER 2'S TURN</h2>
+  <p id="splash-sub">Hand the device to your opponent</p>
+  <button onclick="hideSplash()">I'M READY</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
